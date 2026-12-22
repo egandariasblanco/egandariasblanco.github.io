@@ -43,8 +43,12 @@ quedarán en su carpeta **Enviados**, así que **no la uses para nada más ni ab
 
 ### 5. Publicar el script
 1. **Implementar → Nueva implementación → ⚙️ → Aplicación web**.
-2. *Ejecutar como*: **Yo**. *Quién tiene acceso*: **Cualquier usuario**.
+2. *Ejecutar como*: **Yo**. *Quién tiene acceso*: **Cualquier usuario** (⚠️ **no** «Cualquier usuario con
+   cuenta de Google» ni «Solo yo»: con esas opciones Google pide iniciar sesión y el navegador muestra un
+   error de **CORS**).
 3. Pulsa **Implementar** y copia la **URL de la aplicación web** (termina en `/exec`).
+4. Compruébalo abriendo la URL en una ventana de **incógnito**: debe mostrar «Amigo invisible: servicio
+   activo.». Si pide iniciar sesión, revisa el paso 2.
 
 > «Cualquier usuario» es necesario para que la web pueda llamar al script. Todas las acciones exigen la
 > contraseña, y tras 10 intentos fallidos se bloquea 15 minutos.

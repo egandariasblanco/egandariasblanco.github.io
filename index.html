@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Amigo invisible</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎁 Amigo invisible</h1>
+    <p class="sub">Panel del organizador. Los emparejamientos se sortean y se envían por correo sin que nadie, ni siquiera tú, los vea.</p>
+  </header>
+
+  <main>
+    <div id="notice" class="notice" hidden></div>
+
+    <section id="login" class="card">
+      <h2>Entrar</h2>
+      <form id="login-form">
+        <label>Contraseña del organizador
+          <input type="password" id="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="primary">Entrar</button>
+      </form>
+    </section>
+
+    <div id="app" hidden>
+      <section class="card">
+        <h2>Estado</h2>
+        <p id="status"></p>
+      </section>
+
+      <section class="card">
+        <h2>Participantes</h2>
+        <p class="hint">
+          Las personas que comparten un <strong>grupo</strong> no se regalan entre sí. Usa grupos para
+          las parejas (p. ej. <code>pareja-ana-luis</code>) y, si queréis, para familias enteras
+          (<code>familia-garcia</code>). Una persona puede estar en varios grupos, separados por comas.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Nombre</th><th>Correo</th><th>Grupos</th><th></th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <button type="button" id="add-row">+ Añadir persona</button>
+
+        <label class="block">Mensaje para todos (presupuesto, fecha, lugar…)
+          <textarea id="message" rows="3" maxlength="2000" placeholder="Presupuesto: 30 €. Entrega: 24 de diciembre en casa de la abuela."></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="button" id="save" class="primary">Guardar cambios</button>
+          <span id="dirty" class="dirty" hidden>Cambios sin guardar</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Sorteo</h2>
+        <div class="row">
+          <label>Año <input type="number" id="year" min="2000" max="2100" required></label>
+        </div>
+        <label class="check" id="force-wrap" hidden>
+          <input type="checkbox" id="force"> Forzar nuevo sorteo (anula el que ya se hizo este año)
+        </label>
+        <div class="actions">
+          <button type="button" id="test">Probar</button>
+          <button type="button" id="draw" class="primary">Sortear y enviar correos</button>
+        </div>
+        <p class="hint">«Probar» comprueba que el sorteo es posible y te manda un correo de prueba sin emparejamientos.</p>
+      </section>
+
+      <section class="card" id="resend-card" hidden>
+        <h2>Reenviar un correo</h2>
+        <p class="hint">Si a alguien no le ha llegado (o lo ha perdido), se le vuelve a mandar solo a esa persona.</p>
+        <div class="row">
+          <select id="resend-who"></select>
+          <button type="button" id="resend">Reenviar</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

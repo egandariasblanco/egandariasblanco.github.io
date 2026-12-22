@@ -30,7 +30,11 @@
       return json;
     } catch (err) {
       if (err instanceof TypeError) {
-        throw new Error('No se pudo contactar con el script. Revisa la URL y tu conexión.');
+        throw new Error(
+          'No se pudo contactar con el script. Suele deberse a que la implementación no está publicada para ' +
+          '«Cualquier usuario» (Implementar → Gestionar implementaciones → Quién tiene acceso). ' +
+          'Comprueba también la URL en config.js y tu conexión.'
+        );
       }
       throw err;
     } finally {
